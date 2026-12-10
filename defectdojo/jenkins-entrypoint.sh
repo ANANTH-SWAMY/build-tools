@@ -39,13 +39,15 @@ fi
 MANIFEST=${PRODUCT}/${RELEASE}/${VERSION}.xml
 
 header "Syncing ${MANIFEST} at ${SHA}"
-# Start clean, so a run that failed half-way can't break this one; the
-# ~/.reporef cache keeps the checkout fast
+# Start clean, so a run that failed half-way can't break this one
 rm -rf src
 mkdir src
 cd src
-# -g all, as an enterprise build needs the "notdefault,enterprise" projects
-repo_init -u ${MANIFEST_REPO} -b ${SHA} -g all -m ${MANIFEST}
+# -g all, as an enterprise build needs the "notdefault,enterprise" projects.
+# Plain "repo init" like the server build, not repo_init from
+# shell-utils.sh, as its --reference fails with the repo 2.65 launcher on
+# the server build agents (CBD-6762)
+repo init -u ${MANIFEST_REPO} -b ${SHA} -g all -m ${MANIFEST}
 repo sync --jobs=8 --force-sync
 
 # Releases from before the target was added can't be scanned; check the

@@ -49,9 +49,10 @@ non-blocking downstream job of each Couchbase Server build. With
 Builds from before the `go-vulncheck` target existed are skipped. Findings
 don't fail the job; sync, build and import errors do.
 
-The agent needs the server build toolchain, `repo` (launcher 2.61, see
-CBD-6762) and `uv`, and network access to GitHub, goproxy.build.couchbase.com
-(which serves internal Go modules), vuln.go.dev, osv.dev, cve.org and
-DefectDojo. `DD_URL` and `DD_API_KEY` come from the job's credentials.
+The agent needs the server build toolchain, `repo` and `uv`, and network
+access to GitHub, goproxy.build.couchbase.com (which serves internal Go
+modules), vuln.go.dev, osv.dev, cve.org and DefectDojo. The job runs on
+the server build agents (label `linux && master`). `DD_URL` and
+`DD_API_KEY` come from the job's credentials.
 
 Master builds have `VERSION` 0.0.0, so they go into a `0.0.0` engagement.
